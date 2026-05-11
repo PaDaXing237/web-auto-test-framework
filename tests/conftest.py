@@ -7,10 +7,15 @@ import pytest
 from playwright.sync_api import sync_playwright
 
 
+def pytest_addoption(parser):
+    parser.addoption("--headless", action="store_true", default=False, help="Run in headless mode")
+
+
 @pytest.fixture(scope="session")
-def browser_context():
+def browser_context(request):
+    headless = request.config.getoption("--headless")
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=False)
+        browser = p.chromium.launch(headless=headless)
         yield browser.new_context()
         browser.close()
 
