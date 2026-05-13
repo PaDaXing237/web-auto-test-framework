@@ -12,7 +12,8 @@ stages:
         pythonVersion: '3.12'
         commands:
           - pip install -i https://pypi.tuna.tsinghua.edu.cn/simple -r requirements.txt
-          - PLAYWRIGHT_DOWNLOAD_HOST=https://cdn.npmmirror.com/binaries/playwright python -m playwright install chromium --with-deps
+          - PLAYWRIGHT_DOWNLOAD_HOST=https://cdn.npmmirror.com/binaries/playwright python -m playwright install --with-deps chromium
+          - PLAYWRIGHT_DOWNLOAD_HOST=https://cdn.npmmirror.com/binaries/playwright python -m playwright install chromium-headless-shell
           - python -m pytest -v --headless
 triggers:
   push:
