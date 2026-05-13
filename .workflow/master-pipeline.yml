@@ -11,7 +11,7 @@ stages:
         displayName: 运行 Playwright 测试
         pythonVersion: '3.12'
         commands:
-          - pip install -r requirements.txt
+          - pip install -i https://pypi.tuna.tsinghua.edu.cn/simple -r requirements.txt
           - python -m playwright install chromium --with-deps
           - python -m pytest -v --headless
 triggers:
